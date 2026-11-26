@@ -193,7 +193,13 @@ export default function PatientDashboard() {
           ))}
         </ul>
       </section>
-
+      <section id="documents" className="card">
+        <h2>My medical documents</h2>
+        <p className="muted">
+          Upload and manage your discharge summaries and medical reports.
+        </p>
+        <MedicalDocuments />
+      </section>
       <section id="settings" className="card">
         <h2>Language &amp; reminders</h2>
         <label className="inline">My language
