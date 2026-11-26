@@ -10,11 +10,12 @@ import Layout from '../components/Layout';
 import StatCard from '../components/StatCard';
 import OfflineBanner from '../components/OfflineBanner';
 import UploadPrescription from '../components/UploadPrescription';
-
+import MedicalDocuments from '../components/MedicalDocuments';
 const NAV = [
   { id: 'today', label: "Today's medicines" },
   { id: 'upload', label: 'Upload prescription' },
   { id: 'prescriptions', label: 'My prescriptions' },
+  { id: 'documents', label: 'My medical documents' },
   { id: 'settings', label: 'Language & reminders' },
   { id: 'emergency', label: 'Emergency help' },
 ];

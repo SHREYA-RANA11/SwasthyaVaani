@@ -28,9 +28,30 @@ export default function MedicalDocuments() {
     }
   }
 
-  useEffect(() => {
-    loadDocuments();
-  }, []);
+useEffect(() => {
+  let ignore = false;
+
+  async function fetchDocuments() {
+    try {
+      const data = await getMedicalDocuments();
+
+      if (!ignore) {
+        setDocuments(data);
+        setError('');
+      }
+    } catch (err) {
+      if (!ignore) {
+        setError(errorMessage(err));
+      }
+    }
+  }
+
+  fetchDocuments();
+
+  return () => {
+    ignore = true;
+  };
+}, []);
 
   async function handleUpload(e) {
     e.preventDefault();
