@@ -1,4 +1,3 @@
-cat > app/api/documents.py <<'PY'
 import uuid
 from pathlib import Path
 
@@ -213,4 +212,3 @@ def delete_document(
     file_path.unlink(missing_ok=True)
 
     return {"message": "Document deleted successfully"}
-PY
