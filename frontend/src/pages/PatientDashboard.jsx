@@ -10,6 +10,7 @@ import Layout from '../components/Layout';
 import StatCard from '../components/StatCard';
 import OfflineBanner from '../components/OfflineBanner';
 import UploadPrescription from '../components/UploadPrescription';
+import MedicalHistory from '../components/MedicalHistory';
 import MedicalDocuments from '../components/MedicalDocuments';
 const NAV = [
   { id: 'today', label: "Today's medicines" },
@@ -200,6 +201,10 @@ export default function PatientDashboard() {
         </p>
         <MedicalDocuments />
       </section>
+      <section id="history" className="card">
+  <h2>Patient Medical History</h2>
+  <MedicalHistory />
+</section>
       <section id="settings" className="card">
         <h2>Language &amp; reminders</h2>
         <label className="inline">My language
