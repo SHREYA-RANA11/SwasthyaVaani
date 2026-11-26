@@ -46,5 +46,35 @@ export async function updateMyProfile(profileData) {
   const response = await API.put('/auth/me', profileData);
   return response.data;
 }
+// ================= MEDICAL DOCUMENT APIs =================
+
+// Upload a medical document
+export async function uploadMedicalDocument(formData) {
+  const response = await API.post('/documents/', formData);
+  return response.data;
+}
+
+// Get medical documents
+export async function getMedicalDocuments(patientId = null) {
+  const response = await API.get('/documents/', {
+    params: patientId ? { patient_id: patientId } : {},
+  });
+  return response.data;
+}
+
+// Download a medical document
+export async function downloadMedicalDocument(documentId) {
+  const response = await API.get(
+    `/documents/${documentId}/file`,
+    { responseType: 'blob' }
+  );
+  return response.data;
+}
+
+// Delete a medical document
+export async function deleteMedicalDocument(documentId) {
+  const response = await API.delete(`/documents/${documentId}`);
+  return response.data;
+}
 
 export default API;
