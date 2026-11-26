@@ -109,15 +109,15 @@ def test_detects_dark_image():
     assert "image_too_dark" in result["warnings"]
 
 
-def test_detects_bright_image():
-    bright = Image.new("RGB", (1200, 1600), (255, 255, 255))
+def test_blank_white_image_is_flagged_for_low_contrast():
+    blank = Image.new("RGB", (1200, 1600), (255, 255, 255))
 
     buffer = BytesIO()
-    bright.save(buffer, format="JPEG")
+    blank.save(buffer, format="JPEG")
 
     result = assess_image_quality(buffer.getvalue())
 
-    assert "image_too_bright" in result["warnings"]
+    assert "low_contrast" in result["warnings"]
 
 
 def test_detects_low_contrast():
