@@ -76,5 +76,33 @@ export async function deleteMedicalDocument(documentId) {
   const response = await API.delete(`/documents/${documentId}`);
   return response.data;
 }
+// Healthcare Content Repository
 
+export async function getHealthContent(params = {}) {
+  const response = await API.get('/health-content/', { params });
+  return response.data;
+}
+
+export async function getHealthContentById(contentId) {
+  const response = await API.get(`/health-content/${contentId}`);
+  return response.data;
+}
+
+export async function createHealthContent(contentData) {
+  const response = await API.post('/health-content/', contentData);
+  return response.data;
+}
+
+export async function updateHealthContent(contentId, contentData) {
+  const response = await API.put(
+    `/health-content/${contentId}`,
+    contentData
+  );
+  return response.data;
+}
+
+export async function deleteHealthContent(contentId) {
+  const response = await API.delete(`/health-content/${contentId}`);
+  return response.data;
+}
 export default API;
