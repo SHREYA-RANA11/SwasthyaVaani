@@ -3,8 +3,7 @@ import API, { errorMessage } from '../api';
 import { useAuth } from '../useAuth';
 import Layout from '../components/Layout';
 import StatCard from '../components/StatCard';
-import SampleTag from '../components/SampleTag';
-
+import HealthContentManager from '../components/HealthContentManager';
 const NAV = [
   { id: 'overview', label: 'Overview' },
   { id: 'users', label: 'User management' },
@@ -12,11 +11,6 @@ const NAV = [
   { id: 'system', label: 'System status' },
 ];
 
-const CONTENT = [
-  { id: 1, title: 'Preventing malaria', lang: 'Hindi', status: 'Published' },
-  { id: 2, title: 'Newborn care basics', lang: 'Gujarati', status: 'Draft' },
-  { id: 3, title: 'Managing diabetes', lang: 'English', status: 'Published' },
-];
 
 export default function AdminDashboard() {
   const { user: me } = useAuth();
@@ -124,20 +118,14 @@ export default function AdminDashboard() {
         </div>
       </section>
 
-      <section id="content" className="card">
-        <div className="row-between">
-          <h2>Content management <SampleTag /></h2>
-          <button className="btn btn-primary" disabled>New article (coming soon)</button>
-        </div>
-        <ul className="list">
-          {CONTENT.map((c) => (
-            <li key={c.id}>
-              <div><strong>{c.title}</strong><div className="muted">{c.lang}</div></div>
-              <span className="badge">{c.status}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section id="content" className="card">
+  <h2>Healthcare Content Management</h2>
+  <p className="muted">
+    Create, edit, publish and manage educational healthcare articles
+    in English, Hindi and Gujarati.
+  </p>
+  <HealthContentManager />
+</section>
 
       <section id="system" className="card">
         <h2>System status</h2>

@@ -4,14 +4,23 @@ import { useCachedGet } from '../useCachedGet';
 import Layout from '../components/Layout';
 import StatCard from '../components/StatCard';
 import SampleTag from '../components/SampleTag';
+import HealthContentManager from '../components/HealthContentManager';
 
 const NAV = [
   { id: 'review', label: 'Needs review' },
   { id: 'prescriptions', label: 'Recent prescriptions' },
   { id: 'patients', label: 'Patients' },
   { id: 'followups', label: 'Follow-ups' },
+  { id: 'content', label: 'Health content' },
 ];
-
+<section id="content" className="card">
+  <h2>Healthcare Content Management</h2>
+  <p className="muted">
+    Create and manage educational articles in English, Hindi and Gujarati.
+    Review medical information before publishing.
+  </p>
+  <HealthContentManager />
+</section>
 const FOLLOWUPS = [
   { id: 1, text: 'Check fever recovery', due: 'Tomorrow' },
   { id: 2, text: 'Review medicine adherence', due: 'In 3 days' },
