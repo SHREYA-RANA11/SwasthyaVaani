@@ -12,6 +12,7 @@ import OfflineBanner from '../components/OfflineBanner';
 import UploadPrescription from '../components/UploadPrescription';
 import MedicalHistory from '../components/MedicalHistory';
 import MedicalDocuments from '../components/MedicalDocuments';
+import HealthLibrary from '../components/HealthLibrary';
 const NAV = [
   { id: 'today', label: "Today's medicines" },
   { id: 'upload', label: 'Upload prescription' },
@@ -19,6 +20,7 @@ const NAV = [
   { id: 'documents', label: 'My medical documents' },
   { id: 'settings', label: 'Language & reminders' },
   { id: 'emergency', label: 'Emergency help' },
+  { id: 'library', label: 'Healthcare Library' },
 ];
 
 const TIPS = {
@@ -204,6 +206,13 @@ export default function PatientDashboard() {
       <section id="history" className="card">
   <h2>Patient Medical History</h2>
   <MedicalHistory />
+  <section id="library" className="card">
+  <h2>Healthcare Library</h2>
+  <p className="muted">
+    Explore general health information in English, Hindi and Gujarati.
+  </p>
+  <HealthLibrary />
+</section>
 </section>
       <section id="settings" className="card">
         <h2>Language &amp; reminders</h2>
