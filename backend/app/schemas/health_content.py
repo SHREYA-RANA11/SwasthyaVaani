@@ -2,7 +2,7 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class HealthContentCreate(BaseModel):
@@ -21,6 +21,19 @@ class HealthContentUpdate(BaseModel):
     summary: Optional[str] = Field(default=None, max_length=500)
     content: Optional[str] = Field(default=None, min_length=10)
     is_published: Optional[bool] = None
+
+    @model_validator(mode="after")
+    def validate_update(self):
+        if not self.model_fields_set:
+            raise ValueError("At least one field must be provided")
+
+        required_fields = {"title", "category", "language", "content"}
+
+        for field in required_fields:
+            if field in self.model_fields_set and getattr(self, field) is None:
+                raise ValueError(f"{field} cannot be null")
+
+        return self
 
 
 class HealthContentOut(BaseModel):
