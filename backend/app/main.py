@@ -8,7 +8,7 @@ from app.api.admin import router as admin_router
 from app.api.prescriptions import router as prescriptions_router
 from app.api.doses import router as doses_router
 from app.core.config import settings
-
+from app.api.health_assistant import router as health_assistant_router
 app = FastAPI(
     title="SwasthyaVaani API",
     description="AI-Driven Multilingual Healthcare Assistance Platform",
@@ -31,6 +31,7 @@ app.include_router(prescriptions_router)
 app.include_router(doses_router)
 app.include_router(documents_router)
 app.include_router(health_content_router)
+app.include_router(health_assistant_router)
 
 
 

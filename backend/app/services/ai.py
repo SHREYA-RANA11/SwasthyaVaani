@@ -616,3 +616,68 @@ def test_small_image_dimensions_preserved():
 
     with Image.open(BytesIO(processed)) as image:
         assert image.size == (400, 300) 
+
+def answer_health_question(question: str, language: str) -> str:
+    """Answer a general health education question in the requested language."""
+
+    supported_languages = {"English", "Hindi", "Gujarati"}
+
+    if language not in supported_languages:
+        raise AIError("Please select English, Hindi or Gujarati.")
+
+    if settings.AI_PROVIDER.lower() != "openai":
+        raise AIError("The health assistant currently requires the OpenAI provider.")
+
+    if not settings.AI_API_KEY:
+        raise AIError("The AI API key is not configured.")
+
+    system_prompt = """
+You are SwasthyaVaani, a careful healthcare education assistant
+for rural communities in India.
+
+Rules:
+1. Answer in simple everyday LANGUAGE specified by the user.
+2. Support English, Hindi and Gujarati.
+3. Give general health education, not a medical diagnosis.
+4. Never prescribe medicines or invent medicine dosages.
+5. Do not recommend stopping or changing prescribed medicines.
+6. For serious or worsening symptoms, advise contacting a qualified
+   healthcare professional promptly.
+7. For possible emergencies, advise calling India's emergency
+   number 112 or seeking immediate emergency care.
+8. Be respectful, concise and easy to understand.
+9. If unsure, clearly say so rather than guessing.
+10. Do not claim to replace a doctor.
+"""
+
+    data = _post(
+        "https://api.openai.com/v1/chat/completions",
+        {
+            "Authorization": f"Bearer {settings.AI_API_KEY}",
+            "content-type": "application/json",
+        },
+        {
+            "model": _model(),
+            "temperature": 0.3,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {
+                    "role": "user",
+                    "content": (
+                        f"Answer in {language}. "
+                        f"Patient's question: {question}"
+                    ),
+                },
+            ],
+        },
+    )
+
+    try:
+        answer = data["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise AIError("The AI returned an unexpected response.")
+
+    if not isinstance(answer, str) or not answer.strip():
+        raise AIError("The AI returned an empty response.")
+
+    return answer.strip()

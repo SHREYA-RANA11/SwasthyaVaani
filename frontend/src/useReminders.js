@@ -1,24 +1,65 @@
+
 import { useEffect, useRef } from 'react';
 import { speak } from './speech';
 
-// Fires a browser notification (and optionally speaks) once for each dose that is due.
-// Works while the app is open in a tab or installed on the phone.
+// Tracks reminders already delivered during this dashboard session.
 export function useReminders({ doses, speakAloud, language }) {
   const done = useRef(new Set());
+
   useEffect(() => {
-    if (!doses) return;
-    for (const d of doses) {
-      if (d.status !== 'due') continue;
-      const id = `${d.scheduled_date}|${d.medication_id}|${d.scheduled_time}`;
-      if (done.current.has(id)) continue;
-      done.current.add(id);
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(`💊 ${d.medication_name}`, {
-          body: [d.dose, d.instructions].filter(Boolean).join(' — '),
-          tag: id,
-        });
+    if (!Array.isArray(doses)) return;
+
+    for (const dose of doses) {
+      if (dose.status !== 'due' && dose.status !== 'missed') {
+        continue;
       }
-      if (speakAloud) speak(`${d.medication_name}. ${d.instructions || ''}`, language);
+
+      const id = [
+        dose.scheduled_date,
+        dose.medication_id,
+        dose.scheduled_time,
+        dose.status,
+      ].join('|');
+
+      if (done.current.has(id)) continue;
+
+      const canNotify =
+        typeof window !== 'undefined' &&
+        'Notification' in window &&
+        Notification.permission === 'granted';
+
+      const canSpeak =
+        dose.status === 'due' && speakAloud;
+
+      // Do not mark it handled if no reminder channel is available.
+      if (!canNotify && !canSpeak) continue;
+
+      if (canNotify) {
+        const isMissed = dose.status === 'missed';
+
+        new Notification(
+          isMissed
+            ? 'Missed medicine dose'
+            : 'Time to take your medicine',
+          {
+            body: [
+              dose.medication_name,
+              dose.dose,
+              dose.instructions,
+            ].filter(Boolean).join(' — '),
+            tag: id,
+          }
+        );
+      }
+
+      if (canSpeak) {
+        speak(
+          `${dose.medication_name}. ${dose.instructions || ''}`,
+          language
+        );
+      }
+
+      done.current.add(id);
     }
   }, [doses, speakAloud, language]);
 }

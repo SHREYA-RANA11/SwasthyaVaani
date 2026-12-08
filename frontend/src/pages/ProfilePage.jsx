@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getMyProfile, updateMyProfile, errorMessage } from '../api';
+import Layout from '../components/Layout';
 // import { useAuth } from '../useAuth';
 
 export default function ProfilePage() {
-//   const { user } = useAuth();
+  //   const { user } = useAuth();
   const navigate = useNavigate();
 
   const [profile, setProfile] = useState(null);
@@ -131,224 +132,223 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="profile-page">
-      <div className="profile-container">
+    <Layout nav={[]} title="My Profile" variant="patient">
+      <div className="profile-page">
+        <div className="profile-container">
 
-        {/* Header */}
-        <div className="profile-header">
-          <div>
-            <p className="profile-eyebrow">ACCOUNT SETTINGS</p>
-            <h1>My Profile</h1>
-            <p>Manage your personal information and language preferences.</p>
-          </div>
+          {/* Header */}
+          <div className="profile-header">
+            <div>
+              <p>Manage your personal information and language preferences.</p>
+            </div>
 
-          <button
-            className="profile-back-btn"
-            onClick={() => navigate('/patient')}
-          >
-            ← Back to Dashboard
-          </button>
-        </div>
-
-        {notice && (
-          <div className="profile-success">
-            ✓ {notice}
-          </div>
-        )}
-
-        {error && (
-          <div className="profile-error">
-            {error}
-          </div>
-        )}
-
-        {/* Profile summary */}
-        <div className="profile-card profile-summary">
-          <div className="profile-avatar">
-            {(profile.full_name || 'P').charAt(0).toUpperCase()}
-          </div>
-
-          <div className="profile-summary-info">
-            <h2>{profile.full_name}</h2>
-            <p>{profile.email}</p>
-            <span className="profile-role">
-              {profile.role === 'patient' ? 'Patient Account' : profile.role}
-            </span>
-          </div>
-
-          {!editing && (
             <button
-              className="profile-btn"
-              onClick={() => {
-                setEditing(true);
-                setNotice('');
-                setError('');
-              }}
+              className="profile-back-btn"
+              onClick={() => navigate('/patient')}
             >
-              ✎ Edit Profile
+              ← Back to Dashboard
             </button>
+          </div>
+
+          {notice && (
+            <div className="profile-success">
+              ✓ {notice}
+            </div>
           )}
-        </div>
 
-        {/* Profile form */}
-        <form className="profile-card" onSubmit={handleSubmit}>
-          <div className="profile-section-heading">
-            <div>
-              <h2>Personal Information</h2>
-              <p>Your basic account and contact details.</p>
+          {error && (
+            <div className="profile-error">
+              {error}
             </div>
-          </div>
+          )}
 
-          <div className="profile-grid">
-
-            <label>
-              Full name
-              <input
-                name="full_name"
-                value={form.full_name}
-                onChange={handleChange}
-                disabled={!editing}
-                required
-                minLength={2}
-                maxLength={100}
-              />
-            </label>
-
-            <label>
-              Email address
-              <input
-                type="email"
-                value={profile.email || ''}
-                disabled
-              />
-            </label>
-
-            <label>
-              Phone number
-              <input
-                name="phone"
-                value={form.phone}
-                onChange={handleChange}
-                disabled={!editing}
-                maxLength={20}
-              />
-            </label>
-
-            <label>
-              Date of birth
-              <input
-                type="date"
-                name="date_of_birth"
-                value={form.date_of_birth}
-                onChange={handleChange}
-                disabled={!editing}
-              />
-            </label>
-
-            <label>
-              Gender
-              <select
-                name="gender"
-                value={form.gender}
-                onChange={handleChange}
-                disabled={!editing}
-              >
-                <option value="">Select gender</option>
-                <option value="Female">Female</option>
-                <option value="Male">Male</option>
-                <option value="Other">Other</option>
-                <option value="Prefer not to say">Prefer not to say</option>
-              </select>
-            </label>
-
-            <label className="profile-full-width">
-              Address
-              <textarea
-                name="address"
-                value={form.address}
-                onChange={handleChange}
-                disabled={!editing}
-                rows={3}
-                maxLength={500}
-                placeholder="Enter your address"
-              />
-            </label>
-
-          </div>
-
-          {/* Language preferences */}
-          <div className="profile-section-heading language-heading">
-            <div>
-              <h2>Language Preferences</h2>
-              <p>Choose the languages used for your healthcare guidance.</p>
+          {/* Profile summary */}
+          <div className="profile-card profile-summary">
+            <div className="profile-avatar">
+              {(profile.full_name || 'P').charAt(0).toUpperCase()}
             </div>
-          </div>
 
-          <div className="profile-grid">
+            <div className="profile-summary-info">
+              <h2>{profile.full_name}</h2>
+              <p>{profile.email}</p>
+              <span className="profile-role">
+                {profile.role === 'patient' ? 'Patient Account' : profile.role}
+              </span>
+            </div>
 
-            <label>
-              Native language
-              <select
-                name="native_language"
-                value={form.native_language}
-                onChange={handleChange}
-                disabled={!editing}
-                required
-              >
-                <option value="Gujarati">Gujarati</option>
-                <option value="Hindi">Hindi</option>
-                <option value="English">English</option>
-              </select>
-            </label>
-
-            <label>
-              Preferred language for medical explanations
-              <select
-                name="preferred_language"
-                value={form.preferred_language}
-                onChange={handleChange}
-                disabled={!editing}
-                required
-              >
-                <option value="Gujarati">Gujarati</option>
-                <option value="Hindi">Hindi</option>
-                <option value="English">English</option>
-              </select>
-            </label>
-
-          </div>
-
-          {/* Account information */}
-          <div className="profile-account-info">
-            <span>Account ID: #{profile.id}</span>
-            <span>Account status: {profile.is_active ? 'Active' : 'Inactive'}</span>
-          </div>
-
-          {/* Action buttons */}
-          {editing && (
-            <div className="profile-actions">
+            {!editing && (
               <button
-                type="button"
-                className="profile-cancel-btn"
-                onClick={cancelEditing}
-                disabled={saving}
-              >
-                Cancel
-              </button>
-
-              <button
-                type="submit"
                 className="profile-btn"
-                disabled={saving}
+                onClick={() => {
+                  setEditing(true);
+                  setNotice('');
+                  setError('');
+                }}
               >
-                {saving ? 'Saving…' : 'Save Changes'}
+                ✎ Edit Profile
               </button>
+            )}
+          </div>
+
+          {/* Profile form */}
+          <form className="profile-card" onSubmit={handleSubmit}>
+            <div className="profile-section-heading">
+              <div>
+                <h2>Personal Information</h2>
+                <p>Your basic account and contact details.</p>
+              </div>
             </div>
-          )}
 
-        </form>
+            <div className="profile-grid">
 
-      </div>
-    </div>
+              <label>
+                Full name
+                <input
+                  name="full_name"
+                  value={form.full_name}
+                  onChange={handleChange}
+                  disabled={!editing}
+                  required
+                  minLength={2}
+                  maxLength={100}
+                />
+              </label>
+
+              <label>
+                Email address
+                <input
+                  type="email"
+                  value={profile.email || ''}
+                  disabled
+                />
+              </label>
+
+              <label>
+                Phone number
+                <input
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  disabled={!editing}
+                  maxLength={20}
+                />
+              </label>
+
+              <label>
+                Date of birth
+                <input
+                  type="date"
+                  name="date_of_birth"
+                  value={form.date_of_birth}
+                  onChange={handleChange}
+                  disabled={!editing}
+                />
+              </label>
+
+              <label>
+                Gender
+                <select
+                  name="gender"
+                  value={form.gender}
+                  onChange={handleChange}
+                  disabled={!editing}
+                >
+                  <option value="">Select gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </label>
+
+              <label className="profile-full-width">
+                Address
+                <textarea
+                  name="address"
+                  value={form.address}
+                  onChange={handleChange}
+                  disabled={!editing}
+                  rows={3}
+                  maxLength={500}
+                  placeholder="Enter your address"
+                />
+              </label>
+
+            </div>
+
+            {/* Language preferences */}
+            <div className="profile-section-heading language-heading">
+              <div>
+                <h2>Language Preferences</h2>
+                <p>Choose the languages used for your healthcare guidance.</p>
+              </div>
+            </div>
+
+            <div className="profile-grid">
+
+              <label>
+                Native language
+                <select
+                  name="native_language"
+                  value={form.native_language}
+                  onChange={handleChange}
+                  disabled={!editing}
+                  required
+                >
+                  <option value="Gujarati">Gujarati</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="English">English</option>
+                </select>
+              </label>
+
+              <label>
+                Preferred language for medical explanations
+                <select
+                  name="preferred_language"
+                  value={form.preferred_language}
+                  onChange={handleChange}
+                  disabled={!editing}
+                  required
+                >
+                  <option value="Gujarati">Gujarati</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="English">English</option>
+                </select>
+              </label>
+
+            </div>
+
+            {/* Account information */}
+            <div className="profile-account-info">
+              <span>Account ID: #{profile.id}</span>
+              <span>Account status: {profile.is_active ? 'Active' : 'Inactive'}</span>
+            </div>
+
+            {/* Action buttons */}
+            {editing && (
+              <div className="profile-actions">
+                <button
+                  type="button"
+                  className="profile-cancel-btn"
+                  onClick={cancelEditing}
+                  disabled={saving}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="profile-btn"
+                  disabled={saving}
+                >
+                  {saving ? 'Saving…' : 'Save Changes'}
+                </button>
+              </div>
+            )}
+
+          </form>
+</div>
+        </div>
+    </Layout>
   );
 }

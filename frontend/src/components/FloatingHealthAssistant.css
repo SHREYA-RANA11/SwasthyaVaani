@@ -1,0 +1,441 @@
+
+/* =========================================
+   SWASTHYAVAANI - DASHBOARD HEALTH ASSISTANT
+========================================= */
+
+.sv-health-assistant {
+  width: 100%;
+  margin: 24px 0;
+  padding: 26px;
+  box-sizing: border-box;
+  background: var(--surface, #ffffff);
+  color: var(--text, #1f2937);
+  border: 1px solid var(--line, #e5e7eb);
+  border-top: 5px solid #176b55;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(23, 107, 85, 0.08);
+  font-family: inherit;
+}
+
+/* Header */
+
+.sv-assistant-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.sv-assistant-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sv-assistant-avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #176b55;
+  color: white;
+  font-size: 27px;
+}
+
+.sv-assistant-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #176b55;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.sv-assistant-brand h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.sv-assistant-brand p {
+  margin: 4px 0 0;
+  color: var(--muted, #6b7280);
+  font-size: 13px;
+}
+
+.sv-assistant-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #e8f5ee;
+  color: #176b55;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.sv-assistant-status span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #219653;
+}
+
+/* Intro */
+
+.sv-assistant-intro {
+  padding: 23px 0 17px;
+}
+
+.sv-assistant-intro h3 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 750;
+}
+
+.sv-assistant-intro p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted, #6b7280);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Quick questions */
+
+.sv-assistant-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin: 8px 0 20px;
+}
+
+.sv-assistant-quick-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  padding: 15px;
+  text-align: left;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 13px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #1f2937);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s,
+    transform 0.2s;
+}
+
+.sv-assistant-quick-card:hover {
+  border-color: #176b55;
+  background: #f0f8f4;
+  transform: translateY(-2px);
+}
+
+.sv-assistant-quick-card > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #e8f5ee;
+  font-size: 21px;
+}
+
+.sv-assistant-quick-card strong {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sv-quick-arrow {
+  margin-left: auto;
+  color: #176b55;
+  font-size: 19px;
+}
+
+/* Conversation */
+
+.sv-assistant-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 90px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 17px;
+  border-radius: 13px;
+  background: var(--surface-2, #f4f7f6);
+}
+
+.sv-assistant-welcome {
+  margin: 0;
+  color: var(--muted, #59656b);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sv-message {
+  max-width: 85%;
+}
+
+.sv-message-user {
+  align-self: flex-end;
+}
+
+.sv-message-assistant {
+  align-self: flex-start;
+}
+
+.sv-message-bubble {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.sv-message-user .sv-message-bubble {
+  background: #176b55;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.sv-message-assistant .sv-message-bubble {
+  background: var(--surface, #ffffff);
+  color: var(--text, #1f2937);
+  border: 1px solid var(--line, #e5e7eb);
+  border-bottom-left-radius: 4px;
+}
+
+.sv-message-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 7px;
+}
+
+.sv-message-actions button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #176b55;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Message input */
+
+.sv-assistant-input-area {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 17px;
+  padding: 9px;
+  border: 1px solid var(--line, #dce3df);
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+}
+
+.sv-assistant-input-area input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text, #1f2937);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.sv-assistant-input-area input::placeholder {
+  color: var(--muted, #8a9490);
+}
+
+.sv-assistant-mic {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #e8f5ee;
+  color: #176b55;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sv-assistant-mic:hover {
+  background: #d8eee2;
+}
+
+.sv-assistant-send {
+  min-height: 44px;
+  padding: 0 20px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 11px;
+  background: #176b55;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sv-assistant-send:hover {
+  background: #105440;
+}
+
+.sv-assistant-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sv-listening {
+  background: #fee2e2;
+  color: #b91c1c;
+  animation: sv-pulse 1.2s infinite;
+}
+
+@keyframes sv-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(185, 28, 28, 0.12);
+  }
+}
+
+/* Language and safety notice */
+
+.sv-assistant-language {
+  margin-top: 15px;
+  color: var(--muted, #6b7280);
+  font-size: 12px;
+}
+
+.sv-assistant-language strong {
+  color: #176b55;
+}
+
+.sv-assistant-disclaimer {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #e5e7eb);
+  color: var(--muted, #6b7280);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+  .sv-assistant-quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .sv-assistant-quick-card {
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sv-health-assistant {
+    padding: 17px;
+    margin: 18px 0;
+    border-radius: 14px;
+  }
+
+  .sv-assistant-heading {
+    align-items: flex-start;
+  }
+
+  .sv-assistant-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .sv-assistant-brand h2 {
+    font-size: 18px;
+  }
+
+  .sv-assistant-status {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .sv-assistant-input-area {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .sv-assistant-mic {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sv-assistant-send {
+    padding: 0 12px;
+  }
+
+  .sv-message {
+    max-width: 95%;
+  }
+}
+/* Language selector */
+.sv-language-selector {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid #dce3ed;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.sv-language-selector label {
+  color: #657386;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sv-language-selector select {
+  max-width: 150px;
+  min-height: 36px;
+  padding: 6px 25px 6px 9px;
+  border: 0;
+  outline: none;
+  border-radius: 7px;
+  background: #f1f5ff;
+  color: #263548;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sv-language-selector select:focus {
+  outline: 2px solid #4568d8;
+}
+
+@media (max-width: 520px) {
+  .sv-assistant-heading {
+    align-items: flex-start;
+  }
+
+  .sv-language-selector {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .sv-language-selector select {
+    max-width: 125px;
+  }
+}
