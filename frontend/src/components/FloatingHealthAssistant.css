@@ -439,3 +439,33 @@
     max-width: 125px;
   }
 }
+/* Prescription source references */
+.sv-message-sources {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: #f1f5ff;
+  border: 1px solid #dce5fb;
+  border-radius: 10px;
+  color: #263548;
+  font-size: 13px;
+}
+
+.sv-message-sources strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #3456b5;
+}
+
+.sv-message-sources > div {
+  padding: 7px 0;
+  border-top: 1px solid #dce5fb;
+  font-weight: 600;
+}
+
+.sv-message-sources small {
+  display: block;
+  margin-top: 3px;
+  color: #657386;
+  font-size: 11px;
+  font-weight: 400;
+}

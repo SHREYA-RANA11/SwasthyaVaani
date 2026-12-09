@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 // import VoiceAssistant from '../components/VoiceAssistant';
@@ -53,14 +52,17 @@ const STATUS = {
   upcoming: 'Upcoming',
 };
 
-// Emergency contact numbers.
+// Emergency contact numbers
 const EMERGENCY = [
   { name: 'National emergency', number: '112' },
   { name: 'Ambulance', number: '108' },
   { name: 'Mother & child ambulance', number: '102' },
   { name: 'Child helpline', number: '1098' },
+  { name: 'Women helpline', number: '181' },
+  { name: 'Cyber crime helpline', number: '1930' },
+  { name: 'Senior citizens helpline', number: '14567' },
+  { name: 'Mental health support (Tele-MANAS)', number: '14416' },
 ];
-
 export default function PatientDashboard() {
   const { user, setUser } = useAuth();
 
@@ -614,33 +616,72 @@ export default function PatientDashboard() {
           </p>
         </section>
       )}
+{activeScreen === 'emergency' && (
+  <section id="emergency" className="card emergency-section">
+    <div className="emergency-heading">
+      <div>
+        <h2>Emergency Assistance</h2>
+        <p className="muted">
+          Important emergency helpline numbers across India.
+        </p>
+      </div>
+      <span className="emergency-badge">Emergency Help</span>
+    </div>
 
-      {/* =========================================
-          EMERGENCY HELP
-      ========================================== */}
-      {activeScreen === 'emergency' && (
-        <section id="emergency" className="card">
-          <h2>Emergency help</h2>
+    {/* National emergency */}
+    <a href="tel:112" className="sos-featured">
+      <div>
+        <span>National Emergency</span>
+        <p>For immediate emergency assistance</p>
+      </div>
+      <strong>112</strong>
+    </a>
 
-          <p className="muted">
-            If you need urgent assistance, contact the
-            appropriate emergency service.
-          </p>
+    {/* Medical assistance */}
+    <h3 className="emergency-subtitle">Medical Assistance</h3>
 
-          <div className="grid emergency">
-            {EMERGENCY.map((contact) => (
-              <a
-                key={contact.number}
-                className="sos"
-                href={`tel:${contact.number}`}
-              >
-                <span>{contact.name}</span>
-                <strong>{contact.number}</strong>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
+    <div className="emergency-medical">
+      {EMERGENCY.filter((item) =>
+        ['108', '102', '14416'].includes(item.number)
+      ).map((item) => (
+        <a
+          key={item.number}
+          href={`tel:${item.number}`}
+          className="sos-card"
+        >
+          <span>{item.name}</span>
+          <strong>{item.number}</strong>
+        </a>
+      ))}
+    </div>
+
+    {/* Other helplines */}
+    <h3 className="emergency-subtitle">
+      Other Important Helplines
+    </h3>
+
+    <div className="emergency-other">
+      {EMERGENCY.filter((item) =>
+        ['1098', '181', '1930', '14567'].includes(item.number)
+      ).map((item) => (
+        <a
+          key={item.number}
+          href={`tel:${item.number}`}
+          className="sos-row"
+        >
+          <span>{item.name}</span>
+          <strong>{item.number}</strong>
+        </a>
+      ))}
+    </div>
+
+    <p className="emergency-note">
+      For urgent medical assistance, contact the appropriate
+      emergency service. Tap a number to call.
+    </p>
+  </section>
+)}
+
 
       {/* =========================================
           HEALTH TIPS: HEALTHCARE LIBRARY

@@ -131,5 +131,23 @@ export async function getBackendHealth() {
   const response = await API.get('/health');
   return response.data;
 }
+// Health Assistant API
+export async function askHealthAssistant(question, language) {
+  const response = await API.post('/health-assistant/ask', {
+    question,
+    language,
+  });
+
+  return response.data;
+}
+export async function speakGujarati(text) {
+  const response = await API.post(
+    '/health-assistant/speak',
+    { text },
+    { responseType: 'blob' }
+  );
+
+  return response.data;
+}
 
 export default API;

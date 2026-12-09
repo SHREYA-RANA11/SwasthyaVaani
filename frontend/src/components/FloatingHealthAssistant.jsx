@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react';
+import { askHealthAssistant, errorMessage, speakGujarati } from '../api';
 import './FloatingHealthAssistant.css';
 
 const LANGUAGES = [
@@ -42,8 +43,10 @@ export default function FloatingHealthAssistant({
   const [message, setMessage] = useState('');
   const [listening, setListening] = useState(false);
   const [messages, setMessages] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const recognitionRef = useRef(null);
   const messagesEndRef = useRef(null);
+  const audioRef = useRef(null);
  const [selectedLanguage, setSelectedLanguage] = useState(
   preferredLanguage
 );
@@ -65,30 +68,51 @@ export default function FloatingHealthAssistant({
       window.speechSynthesis?.cancel();
     };
   }, []);
+async function sendMessage(event, questionText = message) {
+  event?.preventDefault();
 
-  function sendMessage(event, questionText = message) {
-    event?.preventDefault();
+  const question = questionText.trim();
 
-    const question = questionText.trim();
-    if (!question) return;
+  if (!question || isLoading) return;
+
+  const userMessage = {
+    id: Date.now(),
+    sender: 'user',
+    text: question,
+  };
+
+  setMessages((previous) => [...previous, userMessage]);
+  setMessage('');
+  setIsLoading(true);
+
+  try {
+    const response = await askHealthAssistant(
+      question,
+      selectedLanguage
+    );
 
     setMessages((previous) => [
       ...previous,
       {
-        id: Date.now(),
-        sender: 'user',
-        text: question,
+        id: Date.now() + 1,
+        sender: 'assistant',
+        text: response.answer,
+        sources: response.sources || [],
       },
+    ]);
+  } catch (error) {
+    setMessages((previous) => [
+      ...previous,
       {
         id: Date.now() + 1,
         sender: 'assistant',
-        text:
-          'Your question has been received. Prescription-based answers are not connected yet. Please check your prescription and confirm medication instructions with your doctor or healthcare worker.',
+        text: errorMessage(error),
       },
     ]);
-
-    setMessage('');
+  } finally {
+    setIsLoading(false);
   }
+}
 
   function startListening() {
     const SpeechRecognition =
@@ -130,21 +154,95 @@ export default function FloatingHealthAssistant({
     recognition.start();
   }
 
-  function readMessage(text) {
-    if (!window.speechSynthesis) return;
 
-    window.speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = currentLanguage.code;
 
-    window.speechSynthesis.speak(utterance);
+async function readMessage(text) {
+  if (!text?.trim()) return;
+
+  // Stop any previous speech or audio
+  window.speechSynthesis?.cancel();
+
+  if (audioRef.current) {
+    audioRef.current.pause();
+    audioRef.current = null;
   }
 
-  function stopSpeaking() {
-    window.speechSynthesis?.cancel();
+  const cleanText = text
+    .replace(/\*\*/g, '')
+    .replace(/[#*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Use local Indic Tiny TTS for Gujarati
+  if (selectedLanguage === 'Gujarati') {
+    try {
+      const audioBlob = await speakGujarati(cleanText);
+      const audioUrl = URL.createObjectURL(audioBlob);
+
+      const audio = new Audio(audioUrl);
+      audioRef.current = audio;
+
+      audio.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+        audioRef.current = null;
+      };
+
+      audio.onerror = () => {
+        URL.revokeObjectURL(audioUrl);
+        audioRef.current = null;
+        console.error('Gujarati audio playback failed.');
+      };
+
+      await audio.play();
+    } catch (error) {
+      console.error('Gujarati TTS error:', error);
+      alert('Gujarati speech generation failed. Please try again.');
+    }
+
+    return;
   }
 
+  // Keep browser TTS for other languages
+  const synth = window.speechSynthesis;
+  if (!synth) return;
+
+  const voices = synth.getVoices();
+  const languageCode = currentLanguage.code;
+  const languagePrefix = languageCode.split('-')[0].toLowerCase();
+
+  const selectedVoice =
+    voices.find(v => v.lang.toLowerCase() === languageCode.toLowerCase()) ||
+    voices.find(v => v.lang.toLowerCase().startsWith(languagePrefix));
+
+  const chunks = cleanText.match(/[^.!?।]+[.!?।]?/g) || [cleanText];
+
+  chunks.forEach(chunk => {
+    const sentence = chunk.trim();
+    if (!sentence) return;
+
+    const utterance = new SpeechSynthesisUtterance(sentence);
+    utterance.lang = selectedVoice?.lang || languageCode;
+
+    if (selectedVoice) utterance.voice = selectedVoice;
+
+    utterance.rate = 0.85;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    synth.speak(utterance);
+  });
+}
+
+function stopSpeaking() {
+  window.speechSynthesis?.cancel();
+
+  if (audioRef.current) {
+    audioRef.current.pause();
+    audioRef.current.currentTime = 0;
+    audioRef.current = null;
+  }
+}
   return (
     <section
       className="sv-health-assistant"
@@ -222,6 +320,22 @@ export default function FloatingHealthAssistant({
               <div className="sv-message-bubble">
                 {item.text}
               </div>
+              {item.sender === 'assistant' && item.sources?.length > 0 && (
+  <div className="sv-message-sources">
+    <strong>📄 Based on your prescription:</strong>
+
+    {item.sources.map((source) => (
+      <div key={source.prescription_id}>
+        {source.prescription_title}
+        {source.prescription_date && (
+          <small>
+            {new Date(source.prescription_date).toLocaleDateString()}
+          </small>
+        )}
+      </div>
+    ))}
+  </div>
+)}
 
               {item.sender === 'assistant' && (
                 <div className="sv-message-actions">
@@ -242,6 +356,13 @@ export default function FloatingHealthAssistant({
             </div>
           ))
         )}
+        {isLoading && (
+  <div className="sv-message sv-message-assistant">
+    <div className="sv-message-bubble">
+      SwasthyaVaani is thinking...
+    </div>
+  </div>
+)}
         <div ref={messagesEndRef} />
       </div>
 
