@@ -1,0 +1,40 @@
+# Dependencies
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded medical documents
+apps/api/uploads/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs
+**/dist/
+**/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local development
+.DS_Store
+Thumbs.db
+
+# Python generated files
+appstts/__pycache__/
+
+# TTS test outputs (keep model assets inside mithi-tiny)
+appstts/*.wav
+appstts/*_request.json
+# Local backup files
+*.backup
+
+# TTS sample audio
+appstts/mithi-tiny/*.wav

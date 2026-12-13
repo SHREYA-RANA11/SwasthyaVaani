@@ -1,0 +1,5 @@
+{
+  "name": "swasthyavani",
+  "private": true,
+  "workspaces": ["apps/*"]
+}

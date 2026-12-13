@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  HEALTHCARE_WORKER
+  PATIENT
+}
+enum UserStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+enum PrescriptionStatus {
+  AUTO_OK
+  FLAGGED
+  VERIFIED
+}
+enum ReminderStatus {
+  SCHEDULED
+  SENT
+  TAKEN
+  MISSED
+}
+enum CallUrgency {
+  NORMAL
+  URGENT
+}
+enum CallStatus {
+  PENDING
+  DONE
+}
+
+model User {
+  id                 String     @id @default(uuid())
+  name               String
+  email              String     @unique
+  phone              String?
+  passwordHash       String
+  role               Role
+  status             UserStatus @default(PENDING)
+  region             String?
+  language           String     @default("en")
+  mustChangePassword Boolean    @default(false)
+  createdAt          DateTime   @default(now())
+
+  // Home healthcare worker: each patient has one, a worker has many patients
+  assignedHcwId String?
+  assignedHcw   User?   @relation("HcwPatients", fields: [assignedHcwId], references: [id])
+  patients      User[]  @relation("HcwPatients")
+  workPhone     String? // shown only to the worker's own patients
+  availability  String?
+
+  callsRequested CallRequest[] @relation("CallPatient")
+  callsReceived  CallRequest[] @relation("CallWorker")
+
+  prescriptions   Prescription[] @relation("PatientPrescriptions")
+  assignedReviews Prescription[] @relation("HcwAssigned")
+  medications     Medication[]
+  notesWritten    FollowUpNote[] @relation("NoteAuthor")
+  notesReceived   FollowUpNote[] @relation("NotePatient")
+  tipsWritten     HealthTip[]    @relation("TipAuthor")
+  tipsReceived    HealthTip[]    @relation("TipPatient")
+  logs            ActivityLog[]
+
+  @@index([role, status])
+  @@index([assignedHcwId])
+  @@index([region])
+}
+
+model Prescription {
+  id            String             @id @default(uuid())
+  patientId     String
+  patient       User               @relation("PatientPrescriptions", fields: [patientId], references: [id])
+  imageUrl      String
+  ocrText       String?
+  extracted     Json?
+  patientMessage String?
+  warnings       Json?
+  confidence    Float?
+  status        PrescriptionStatus @default(FLAGGED)
+  assignedHcwId String?
+  assignedHcw   User?              @relation("HcwAssigned", fields: [assignedHcwId], references: [id])
+  verifiedAt    DateTime?
+  createdAt     DateTime           @default(now())
+  medications   Medication[]
+
+  @@index([status, assignedHcwId])
+}
+
+model Medication {
+  id             String        @id @default(uuid())
+  patientId      String
+  patient        User          @relation(fields: [patientId], references: [id])
+  prescriptionId String?
+  prescription   Prescription? @relation(fields: [prescriptionId], references: [id])
+  name           String
+  dose           String
+  frequency      String
+  times          String[]
+  startDate      DateTime
+  endDate        DateTime?
+  reminders      Reminder[]
+}
+
+model Reminder {
+  id           String         @id @default(uuid())
+  medicationId String
+  medication   Medication     @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  scheduledAt  DateTime
+  status       ReminderStatus @default(SCHEDULED)
+
+  @@index([scheduledAt, status])
+}
+
+model FollowUpNote {
+  id             String    @id @default(uuid())
+  hcwId          String
+  hcw            User      @relation("NoteAuthor", fields: [hcwId], references: [id])
+  patientId      String
+  patient        User      @relation("NotePatient", fields: [patientId], references: [id])
+  note           String
+  nextFollowUpAt DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+model HealthTip {
+  id        String   @id @default(uuid())
+  hcwId     String
+  hcw       User     @relation("TipAuthor", fields: [hcwId], references: [id])
+  patientId String
+  patient   User     @relation("TipPatient", fields: [patientId], references: [id])
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id])
+  action    String
+  target    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model CallRequest {
+  id        String      @id @default(uuid())
+  patientId String
+  patient   User        @relation("CallPatient", fields: [patientId], references: [id])
+  hcwId     String
+  hcw       User        @relation("CallWorker", fields: [hcwId], references: [id])
+  reason    String
+  urgency   CallUrgency @default(NORMAL)
+  status    CallStatus  @default(PENDING)
+  createdAt DateTime    @default(now())
+  doneAt    DateTime?
+
+  @@index([hcwId, status])
+}
